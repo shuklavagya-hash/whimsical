@@ -73,18 +73,23 @@ export default function Builder() {
 
   // --- Submit
   const submit = async () => {
-    if (!flowers.length) {
-      toast.error("Add at least one flower to your bouquet.");
+    const hasMemory = memory.photo || memory.caption;
+    const hasSong = song.title || song.artist || song.vibe || song.link;
+    const hasNote = note.trim();
+    const hasBouquet = flowers.length > 0;
+
+    if (!hasBouquet && !hasMemory && !hasSong && !hasNote) {
+      toast.error("Add at least one thing to send — a bouquet, a memory, a song, or a note.");
       setStep(0);
       return;
     }
     setCreating(true);
     try {
       const payload = {
-        bouquet,
-        memory: memory.photo || memory.caption ? memory : null,
-        song: song.title || song.artist || song.vibe || song.link ? song : null,
-        note: note.trim() ? note.trim() : null,
+        bouquet: hasBouquet ? bouquet : null,
+        memory: hasMemory ? memory : null,
+        song: hasSong ? song : null,
+        note: hasNote ? note.trim() : null,
         sender_name: senderName.trim(),
         recipient_name: recipientName.trim(),
       };
@@ -292,7 +297,7 @@ function FlowersStep({ flowers, addFlower, removeFlower, changeFlowerColor }) {
           <p className="text-sm text-charcoal/80 font-medium">In your bouquet <span className="text-mutedInk">({flowers.length})</span></p>
         </div>
         {flowers.length === 0 ? (
-          <p className="text-mutedInk text-sm italic">No flowers yet.</p>
+          <p className="text-mutedInk text-sm italic">No flowers yet — that's okay, a bouquet is optional. Add one below, or skip ahead.</p>
         ) : (
           <ul className="space-y-2" data-testid="flower-list">
             {flowers.map((fl, i) => {
@@ -489,6 +494,20 @@ function SongStep({ song, setSong }) {
   );
 }
 
+function ChecklistItem({ icon: Icon, label, included }) {
+  return (
+    <li className={`flex items-center gap-2 ${included ? "text-charcoal/80" : "text-mutedInk/60"}`}>
+      <Icon className={`w-4 h-4 ${included ? "text-blush" : "text-mutedInk/50"}`} />
+      {label}
+      {included ? (
+        <span className="text-xs text-blush ml-auto">included</span>
+      ) : (
+        <span className="text-xs italic ml-auto">not added</span>
+      )}
+    </li>
+  );
+}
+
 function Field({ label, hint, children }) {
   return (
     <div>
@@ -591,11 +610,11 @@ function PreviewStep({ onCreate, creating, shareUrl, copied, copyLink, onOpen })
       <p className="text-mutedInk leading-relaxed mb-6">
         Give it a final look — then we'll wrap everything into a link only they can open.
       </p>
-      <ul className="space-y-2 text-sm text-charcoal/80 mb-8">
-        <li className="flex items-center gap-2"><Flower2 className="w-4 h-4 text-blush" /> Bouquet included</li>
-        <li className="flex items-center gap-2"><Camera className="w-4 h-4 text-blush" /> Memory (if you added one)</li>
-        <li className="flex items-center gap-2"><Music className="w-4 h-4 text-blush" /> Song (if you added one)</li>
-        <li className="flex items-center gap-2"><StickyNote className="w-4 h-4 text-blush" /> Note (if you added one)</li>
+      <ul className="space-y-2 text-sm mb-8">
+        <ChecklistItem icon={Flower2} label="Bouquet" included={flowers.length > 0} />
+        <ChecklistItem icon={Camera} label="Memory" included={!!(memory.photo || memory.caption)} />
+        <ChecklistItem icon={Music} label="Song" included={!!(song.title || song.artist || song.vibe || song.link)} />
+        <ChecklistItem icon={StickyNote} label="Note" included={!!note.trim()} />
       </ul>
       <button
         onClick={onCreate}

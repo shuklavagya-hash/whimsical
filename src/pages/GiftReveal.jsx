@@ -43,6 +43,6 @@ export default function GiftReveal() {
     );
   }
 
-  const ribbonMeta = RIBBONS.find((r) => r.id === gift.bouquet.ribbon) || RIBBONS[0];
+  const ribbonMeta = RIBBONS.find((r) => r.id === gift.bouquet?.ribbon) || RIBBONS[0];
   return <GiftBoxReveal gift={gift} ribbonColor={ribbonMeta.color} />;
 }

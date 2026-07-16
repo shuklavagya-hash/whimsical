@@ -13,7 +13,7 @@ export default function GiftBoxReveal({ gift, ribbonColor }) {
   const [stage, setStage] = useState(0);
 
   const items = REVEAL_ORDER.filter((key) => {
-    if (key === "bouquet") return true;
+    if (key === "bouquet") return !!gift.bouquet;
     if (key === "memory") return !!gift.memory;
     if (key === "song") return !!gift.song;
     if (key === "note") return !!gift.note;
@@ -43,6 +43,14 @@ export default function GiftBoxReveal({ gift, ribbonColor }) {
   }
 
   const current = items[stage];
+
+  if (items.length === 0) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-cream px-6 text-center">
+        <p className="font-serif text-2xl text-charcoal/70">This gift arrived empty.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-cream px-6 py-12">

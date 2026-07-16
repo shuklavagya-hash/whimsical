@@ -28,7 +28,7 @@ export default function BouquetPreview({
   // We'll place flowers on a circle around that anchor.
   // Stem length (in the SVG world) = 100. Flowers get taller with size.
   const anchorX = size / 2;
-  const anchorY = size * 0.92; // just above the ribbon
+  const anchorY = size * 0.85; // just above the ribbon
   const stemLength = size * 0.72;
   const flowerWidth = size * 0.32;
 
@@ -47,25 +47,105 @@ export default function BouquetPreview({
         aria-hidden="true"
       >
         {/* Cone paper wrap */}
-        <path
-          d={`M60 ${anchorSvg(size, anchorY) - 15} L100 200 L140 ${anchorSvg(size, anchorY) - 15} Q120 ${anchorSvg(size, anchorY) - 5} 100 ${anchorSvg(size, anchorY) - 5} Q80 ${anchorSvg(size, anchorY) - 5} 60 ${anchorSvg(size, anchorY) - 15} Z`}
-          fill={wrapMeta.color}
-          stroke={wrapMeta.edge}
-          strokeWidth="1.2"
-        />
-        {/* subtle inner fold */}
-        <path
-          d={`M100 200 L80 ${anchorSvg(size, anchorY) - 8}`}
-          stroke={wrapMeta.edge}
-          strokeWidth="0.8"
-          opacity="0.7"
-        />
-        <path
-          d={`M100 200 L120 ${anchorSvg(size, anchorY) - 8}`}
-          stroke={wrapMeta.edge}
-          strokeWidth="0.8"
-          opacity="0.7"
-        />
+        {/* BACK GLASS SHEET */}
+
+<path filter="url(#glassShadow)"
+  d="
+    M10 66
+    Q10 88 22 112
+    L70 170
+    Q88 188 100 180
+    L100 52
+    Q62 46 18 66
+    Z
+  "
+  fill="rgba(255,255,255,0.10)"
+  stroke="rgba(255,255,255,0.45)"
+  strokeWidth="1.1"
+/>
+
+{/* RIGHT GLASS SHEET */}
+
+<path filter="url(#glassShadow)"
+  d="
+    M200 66
+    Q190 88 178 112
+    L130 170
+    Q112 188 100 180
+    L100 52
+    Q138 46 182 66
+    Z
+  "
+  fill="rgba(255,255,255,0.10)"
+  stroke="rgba(255,255,255,0.45)"
+  strokeWidth="1.1"
+/>
+
+{/* FRONT GLASS */}
+
+<path filter="url(#glassShadow)"
+  d="
+    M54 42
+    Q100 20 146 42
+    L120 176
+    Q110 186 100 194
+    Q90 186 80 176
+    Z
+  "
+  fill="rgba(255,255,255,0.16)"
+  stroke="rgba(255,255,255,0.72)"
+  strokeWidth="1.3"
+/>
+{/* Left fold */}
+
+<path filter="url(#glassShadow)"
+  d="
+    M72 60
+    Q82 118 88 175
+  "
+  stroke="rgba(255,255,255,0.16)"
+  strokeWidth="1"
+  fill="none"
+/>
+
+{/* Right fold */}
+
+<path filter="url(#glassShadow)"
+  d="
+    M128 60
+    Q118 118 112 175
+  "
+  stroke="rgba(255,255,255,0.16)"
+  strokeWidth="1"
+  fill="none"
+/>
+
+{/* Center shine */}
+
+<path filter="url(#glassShadow)"
+  d="
+    M100 44
+    L100 188
+  "
+  stroke="rgba(255,255,255,0.16)"
+  strokeWidth="1"
+  fill="none"
+/>
+<defs>
+
+<filter id="glassShadow">
+
+    <feDropShadow
+        dx="0"
+        dy="4"
+        stdDeviation="4"
+        floodColor="#ffffff"
+        floodOpacity=".22"
+    />
+
+</filter>
+
+</defs>
       </svg>
 
       {/* FLOWERS (each rotated around the anchor) */}
@@ -117,32 +197,92 @@ export default function BouquetPreview({
           fill={ribbonMeta.color}
         />
         {/* left loop */}
+        {/* RIBBON around the tie */}
+
+        {/* Left bow */}
         <path
-          d={`M100 ${anchorSvg(size, anchorY) + 4} Q80 ${anchorSvg(size, anchorY) - 4} 76 ${anchorSvg(size, anchorY) + 10} Q80 ${anchorSvg(size, anchorY) + 14} 100 ${anchorSvg(size, anchorY) + 8} Z`}
+          d={`
+    M100 ${anchorSvg(size, anchorY) + 5}
+    C78 ${anchorSvg(size, anchorY) - 12}
+      62 ${anchorSvg(size, anchorY) - 2}
+      74 ${anchorSvg(size, anchorY) + 18}
+    C88 ${anchorSvg(size, anchorY) + 20}
+      96 ${anchorSvg(size, anchorY) + 12}
+      100 ${anchorSvg(size, anchorY) + 8}
+    Z
+  `}
           fill={ribbonMeta.color}
         />
-        {/* right loop */}
+
+        {/* Right bow */}
         <path
-          d={`M100 ${anchorSvg(size, anchorY) + 4} Q120 ${anchorSvg(size, anchorY) - 4} 124 ${anchorSvg(size, anchorY) + 10} Q120 ${anchorSvg(size, anchorY) + 14} 100 ${anchorSvg(size, anchorY) + 8} Z`}
+          d={`
+    M100 ${anchorSvg(size, anchorY) + 5}
+    C122 ${anchorSvg(size, anchorY) - 12}
+      138 ${anchorSvg(size, anchorY) - 2}
+      126 ${anchorSvg(size, anchorY) + 18}
+    C112 ${anchorSvg(size, anchorY) + 20}
+      104 ${anchorSvg(size, anchorY) + 12}
+      100 ${anchorSvg(size, anchorY) + 8}
+    Z
+  `}
           fill={ribbonMeta.color}
         />
-        {/* streamers */}
+
+        {/* Left fold */}
         <path
-          d={`M96 ${anchorSvg(size, anchorY) + 10} Q92 ${anchorSvg(size, anchorY) + 24} 88 ${anchorSvg(size, anchorY) + 32}`}
-          stroke={ribbonMeta.color}
-          strokeWidth="4"
+          d={`
+    M86 ${anchorSvg(size, anchorY) + 3}
+    Q92 ${anchorSvg(size, anchorY) + 9}
+      96 ${anchorSvg(size, anchorY) + 8}
+  `}
+          stroke={darken(ribbonMeta.color)}
+          strokeWidth="1.3"
+          opacity="0.25"
           fill="none"
-          strokeLinecap="round"
         />
+
+        {/* Right fold */}
         <path
-          d={`M104 ${anchorSvg(size, anchorY) + 10} Q108 ${anchorSvg(size, anchorY) + 24} 112 ${anchorSvg(size, anchorY) + 32}`}
-          stroke={ribbonMeta.color}
-          strokeWidth="4"
+          d={`
+    M114 ${anchorSvg(size, anchorY) + 3}
+    Q108 ${anchorSvg(size, anchorY) + 9}
+      104 ${anchorSvg(size, anchorY) + 8}
+  `}
+          stroke={darken(ribbonMeta.color)}
+          strokeWidth="1.3"
+          opacity="0.25"
           fill="none"
-          strokeLinecap="round"
         />
-        {/* center knot dot */}
-        <circle cx="100" cy={anchorSvg(size, anchorY) + 6} r="3" fill={darken(ribbonMeta.color)} />
+
+        {/* Knot */}
+        <ellipse
+          cx="100"
+          cy={anchorSvg(size, anchorY) + 7}
+          rx="6.5"
+          ry="5.5"
+          fill={darken(ribbonMeta.color)}
+        />
+
+        {/* Left ribbon tail */}
+        <path
+          d={`
+    M97 ${anchorSvg(size, anchorY) + 11}
+    L89 ${anchorSvg(size, anchorY) + 34}
+    L98 ${anchorSvg(size, anchorY) + 28}
+  `}
+          fill={ribbonMeta.color}
+        />
+
+        {/* Right ribbon tail */}
+        <path
+          d={`
+    M103 ${anchorSvg(size, anchorY) + 11}
+    L111 ${anchorSvg(size, anchorY) + 34}
+    L102 ${anchorSvg(size, anchorY) + 28}
+  `}
+          fill={ribbonMeta.color}
+        />
       </svg>
     </div>
   );
