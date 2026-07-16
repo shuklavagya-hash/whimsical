@@ -217,6 +217,10 @@ export default function Builder() {
               )}
               {step === 5 && (
                 <PreviewStep
+                  flowers={flowers}
+                  memory={memory}
+                  song={song}
+                  note={note}
                   onCreate={submit}
                   creating={creating}
                   shareUrl={shareUrl}
@@ -558,7 +562,7 @@ function NoteStep({ note, setNote, senderName, setSenderName, recipientName, set
   );
 }
 
-function PreviewStep({ onCreate, creating, shareUrl, copied, copyLink, onOpen }) {
+function PreviewStep({ flowers, memory, song, note, onCreate, creating, shareUrl, copied, copyLink, onOpen }) {
   if (shareUrl) {
     return (
       <div>
